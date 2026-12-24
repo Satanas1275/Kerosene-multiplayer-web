@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerosene Multi, free-roam co-op</title>
+<meta name="claude:search" content="The presentation page of Kerosene Multi, a free-roam co-op mod for ViceHook. It shows in-game screenshots, what is synced, upcoming updates, credits and install steps, in a dusk-coloured design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sky"><div class="hero"><div>
+<h1>Kerosene Multi</h1>
+<p>Free-roam co-op for ViceHook. Players in a lobby see each other, ride together and share the same time, weather and police. Nothing to host.</p>
+<p><a style="color:#fff" href="https://github.com/Satanas1275/Kerosene-multiplayer">View the code on GitHub</a></p>
+</div></div></header>
+<main>
+<section style="border:0"><h2>In game</h2><div class="gal"><figure><img alt="Two cars tilted above a parking lot" src="img/vehicles.jpg"><figcaption>Testing vehicle pitch, roll and yaw, by <a href="https://github.com/mokkamokacaffe">VirtualDecay</a>.</figcaption></figure><figure><img alt="Two characters standing on a runway" src="img/outfits.jpg"><figcaption>Outfit sharing, by <a href="https://github.com/mokkamokacaffe">VirtualDecay</a>.</figcaption></figure><figure><img alt="Map with a shared waypoint" src="img/waypoint.jpg"><figcaption>Waypoint sync, by <a href="https://github.com/mokkamokacaffe">VirtualDecay</a>.</figcaption></figure><figure><img alt="Car lying on its side under the mod status bar" src="img/passenger-glitch.jpg"><figcaption>The passenger car glitch, found by <a href="https://github.com/Satanas1275">Satanas1275</a> and <a href="https://github.com/ltzLegend">ltzLegend</a>, fixed by <a href="https://github.com/ltzLegend">ltzLegend</a>.</figcaption></figure></div></section>
+<section><h2>What is synced</h2><dl><div><dt>Players</dt><dd>Position, heading and health, 10 times a second, smoothed.</dd></div><div><dt>Cars</dt><dd>Vehicle spawning between players is still being worked on.</dd></div><div><dt>Combat</dt><dd>Weapons and damage are synced.</dd></div><div><dt>The host’s world</dt><dd>Clock, weather and wanted level: a chase shows up on every screen.</dd></div><div><dt>The street</dt><dd>Up to 24 pedestrians and vehicles near the host, walking and driving.</dd></div><div><dt>Not yet</dt><dd>Missions and story.</dd></div><div><dt>No server to host</dt><dd>ROCKNITE nodes relay the packets, so NAT is not a problem.</dd></div></dl></section>
+<section><h2>Fixed: the passenger car glitch</h2>
+<p>When a player got into a car as a passenger, the others created a second car for them where the first one already was, since that player appeared to be sitting in one. The passenger was then teleported into it, and the game’s physics tried to push the two overlapping cars apart until someone got out.</p>
+<p>Found by <a href="https://github.com/Satanas1275">Satanas1275</a> with <a href="https://github.com/ltzLegend">ltzLegend</a>, fixed by <a href="https://github.com/ltzLegend">ltzLegend</a>.</p></section>
+<section><h2>Coming next</h2><ul><li>Vehicle pitch, roll and yaw fix</li><li>Waypoint and outfit sync fixes</li><li>Opus voice instead of base64</li><li>Proximity chat, off by default</li><li>Administration, with UIDs for bans</li><li>Node shutdown and restart notices</li><li>New Discord Rich Presence</li><li>Reorganised menu</li><li>Lots of optimisation</li></ul></section>
+<section><h2>Install</h2>
+<p>You need ViceHook (ships with Kerosene), Rust with the <code>x86_64-pc-windows-msvc</code> target and an MSVC SDK for <code>lld-link</code>.</p>
+<pre><code>git clone https://github.com/Satanas1275/Kerosene-multiplayer
+cd Kerosene-multiplayer
+./install.sh --prefix path/to/prefix</code></pre>
+<ol><li>Set <code>VICTORY_NET=1</code> in <code>run.conf</code>, otherwise the game has no network.</li>
+<li>In game, open Kerosene › Addons › Multi and turn it on.</li>
+<li>Create a lobby and send the code to your friends.</li></ol></section>
+<section><h2>Thanks</h2>
+<p>Thank you to everyone who helped, and to Lenny Barj for all the optimisations ❤️</p>
+<p>Thanks to <a href="https://kerosene.gg">kerosene.gg</a> for the mod menu (<a href="https://discord.gg/sDN7XhsYy7">Discord</a>, <a href="https://fluxer.gg/FzUNNmdM">Fluxer</a>).</p></section>
+</main>
+<footer>Mod code licensed CC BY-NC-SA 4.0. A fan project, not affiliated with the game’s publisher.</footer>
+</body>
+</html>
